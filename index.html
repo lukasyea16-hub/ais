@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Will You Be My Valentine?</title>
+  <style>
+    :root { --bg1:#ff7aa2; --bg2:#ffd1dc; --card:#ffffffcc; --text:#2b2b2b; }
+    * { box-sizing: border-box; }
+    body{
+      margin:0; min-height:100vh; display:grid; place-items:center;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: radial-gradient(circle at top, var(--bg2), var(--bg1));
+      color:var(--text);
+      overflow:hidden;
+    }
+    .card{
+      width:min(560px, 92vw);
+      padding:28px 22px;
+      border-radius:22px;
+      background:var(--card);
+      box-shadow: 0 20px 60px rgba(0,0,0,.18);
+      text-align:center;
+      backdrop-filter: blur(8px);
+    }
+    h1{ margin:6px 0 10px; font-size: clamp(28px, 4vw, 40px); }
+    p{ margin:0 0 18px; font-size: 16px; opacity:.9; }
+    .btns{ display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+    button{
+      border:0; padding:12px 18px; border-radius:999px;
+      font-size:16px; cursor:pointer; transition: transform .08s ease;
+      box-shadow: 0 10px 22px rgba(0,0,0,.12);
+    }
+    button:active{ transform: translateY(1px) scale(.99); }
+    #yes{ background:#ff2d6f; color:white; }
+    #no{ background:white; color:#ff2d6f; border:2px solid #ff2d6f; position:relative; }
+    .footer{ margin-top:18px; font-size:13px; opacity:.75; }
+    .hearts{
+      position:fixed; inset:0; pointer-events:none;
+    }
+    .heart{
+      position:absolute; font-size:18px; opacity:.85;
+      animation: floatUp linear forwards;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,.15));
+    }
+    @keyframes floatUp{
+      from{ transform: translateY(20px) scale(.9); opacity:0; }
+      10%{ opacity:.9; }
+      to{ transform: translateY(-110vh) scale(1.15); opacity:0; }
+    }
+    .yes-screen{
+      display:none;
+      margin-top:14px;
+      padding:14px 12px;
+      border-radius:16px;
+      background:#fff;
+      border:1px solid rgba(0,0,0,.06);
+    }
+    .big{ font-size:22px; margin:2px 0 6px; }
+  </style>
+</head>
+<body>
+  <div class="hearts" id="hearts"></div>
+
+  <main class="card" aria-live="polite">
+    <div style="font-size:38px;">💖</div>
+    <h1>Will you be my Valentine?</h1>
+    <p id="subtitle">I have a very important question for you…</p>
+
+    <div class="btns">
+      <button id="yes">Yes 💘</button>
+      <button id="no">No 🙈</button>
+    </div>
+
+    <div class="yes-screen" id="yesScreen">
+      <div class="big">YAY!! 😍🎉</div>
+      <div id="message"></div>
+    </div>
+
+    <div class="footer" id="fromLine"></div>
+  </main>
+
+  <script>
+    const herName = "My love Aisdiakova";
+    const yourName = "From yours truly Lukäs";
+
+    const fromLine = document.getElementById("fromLine");
+    const subtitle = document.getElementById("subtitle");
+    const message = document.getElementById("message");
+    const yesScreen = document.getElementById("yesScreen");
+    const hearts = document.getElementById("hearts");
+
+    subtitle.textContent = `${herName}, I choose you today and always.`;
+    fromLine.textContent = yourName;
+
+    const lines = [
+      "You just made me the happiest man alive 🥹",
+      "I'm glad you're mine and I love you 💞",
+      "my date idea would be probably your favorite food + a cozy movie 🍿",
+      "but if that sounds too boring for you, we can do whatever you'd like anyways",
+      "I can’t wait to celebrate with you 💞"
+    ];
+
+    function burstHearts(count = 28){
+      const emojis = ["💖","💘","💝","💕","💞","💗","💓"];
+      for(let i=0;i<count;i++){
+        const span = document.createElement("span");
+        span.className = "heart";
+        span.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+        span.style.left = Math.random()*100 + "vw";
+        span.style.bottom = "-10px";
+        span.style.animationDuration = (3 + Math.random()*2.5) + "s";
+        span.style.fontSize = (16 + Math.random()*18) + "px";
+        hearts.appendChild(span);
+        setTimeout(()=>span.remove(), 7000);
+      }
+    }
+
+    document.getElementById("yes").addEventListener("click", () => {
+      yesScreen.style.display = "block";
+      message.innerHTML = lines.map(l => `<div>${l}</div>`).join("");
+      burstHearts(45);
+    });
+
+    const noBtn = document.getElementById("no");
+    function dodge(){
+      const pad = 12;
+      const card = document.querySelector(".card").getBoundingClientRect();
+      const btn = noBtn.getBoundingClientRect();
+      const maxX = card.width - btn.width - pad*2;
+      const maxY = 60; // keep it near the buttons area
+      const x = pad + Math.random()*maxX;
+      const y = - (Math.random()*maxY);
+      noBtn.style.transform = `translate(${x - (btn.left - card.left)}px, ${y}px)`;
+    }
+    noBtn.addEventListener("mouseenter", dodge);
+    noBtn.addEventListener("click", dodge);
+
+    setTimeout(()=>burstHearts(14), 400);
+  </script>
+</body>
+</html>
